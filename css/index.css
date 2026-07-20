@@ -1,0 +1,39 @@
+/* index.css — 배치 전용 (컴포넌트 너비는 각 CSS 파일이 담당) */
+
+.main-layout {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    width: 1200px;
+    max-width: 1200px;
+    margin: 30px auto;
+    align-items: stretch;
+}
+
+/* 통합예약 플레이스홀더 - 지도와 동일한 높이로 확장 */
+#ur-placeholder {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+
+/* 모바일 */
+@media (max-width: 1024px) {
+    .main-layout {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        padding: 0 20px;
+        margin: 30px auto;
+    }
+
+    #ur-placeholder {
+        flex: none;
+    }
+
+    /* 메인 레이아웃의 모든 직접 자식 div는 전체 너비 사용 */
+    .main-layout > div {
+        width: 100%;
+    }
+}

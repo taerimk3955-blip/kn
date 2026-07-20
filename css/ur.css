@@ -1,0 +1,460 @@
+/* ============================================
+   통합예약 컴포넌트
+   ============================================ */
+
+.ur {
+    max-width: 100%;
+    border: 1px solid #e2e2e2;
+    border-radius: 20px;
+    background-color: #fff;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    font-family: "Pretendard Variable", Pretendard, -apple-system, sans-serif;
+}
+
+/* ── 헤더 ─────────────────────────────────── */
+.ur__header {
+    box-sizing: border-box;
+    width: calc(100% + 60px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0 -30px 30px;
+    padding: 0 30px 30px;
+    border-bottom: 1px solid #e2e2e2;
+}
+
+.ur__title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #333;
+    margin: 0;
+}
+
+/* ── 섹션 공통 ────────────────────────────── */
+.ur__section {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.ur__section-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ur__step-number {
+    font-size: 13px;
+    font-weight: 700;
+    color: #4a7c42;
+    background-color: #e8f5e9;
+    padding: 3px 10px;
+    border-radius: 999px;
+}
+
+.ur__step-label {
+    font-size: 15px;
+    font-weight: 600;
+    color: #333;
+}
+
+/* 섹션 사이 구분선 */
+.ur__section-divider {
+    width: 100%;
+    height: 1px;
+    background-color: #e2e2e2;
+    margin: 30px 0;
+}
+
+/* ── 공통 구분선 (회색) ───────────────────── */
+.ur__divider {
+    width: 100%;
+    height: 1px;
+    background-color: #ccc;
+}
+
+/* ── 01 시설 및 지역 선택 (시설 + 지역 나란히) ── */
+.ur__top {
+    display: flex;
+    gap: 10px;
+    align-items: stretch;
+}
+
+/* 시설 섹션 */
+.ur__facility-wrap {
+    width: 360px;
+    min-width: 360px;
+}
+
+.ur__facility {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    min-height: 270px;
+    gap: 10px;
+    flex: 1;
+}
+
+.ur__facility-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border: 1px solid #e2e2e2;
+    border-radius: 20px;
+    background: #fff;
+    cursor: pointer;
+    outline: none;
+    font-size: 15px;
+    font-weight: 500;
+    color: #333;
+    text-align: center;
+    font-family: inherit;
+}
+
+.ur__facility-item:hover {
+    background-color: #f7f7f7;
+}
+
+.ur__facility-item--active {
+    color: #fff;
+    background-color: #4a7c42;
+}
+
+.ur__facility-item--active:hover {
+    background-color: #4a7c42;
+}
+
+.ur__facility-item .ur__facility-icon {
+    color: #4a7c42;
+}
+
+.ur__facility-item--active .ur__facility-icon {
+    color: #fff;
+}
+
+.ur__facility-icon {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+}
+
+/* 지역 섹션 */
+.ur__park-wrap {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.ur__park-list {
+    max-height: 270px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    padding: 6px;
+    gap: 6px;
+    border: 1px solid #e2e2e2;
+    border-radius: 12px;
+    background-color: #fff;
+}
+
+.ur__park {
+    display: block;
+    width: 100%;
+    padding: 10px 12px;
+    border: none;
+    border-radius: 999px;
+    background: #fff;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    color: #333;
+    text-align: center;
+    font-family: inherit;
+    transition: all 0.15s ease;
+}
+
+.ur__park:hover {
+    background-color: #f7f7f7;
+}
+
+.ur__park--active {
+    color: #fff;
+    background-color: #4a7c42;
+    font-weight: 600;
+}
+
+.ur__park--active:hover {
+    background-color: #4a7c42;
+}
+
+/* ── 02 날짜 선택 ─────────────────────────── */
+.ur__calendar {
+    display: flex;
+    align-items: stretch;
+    gap: 10px;
+}
+
+.ur__calendar-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+    min-width: 0;
+    padding: 18px 16px 12px;
+    border: 1px solid #e2e2e2;
+    border-radius: 14px;
+    background-color: #fff;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.ur__calendar-group:hover {
+    background-color: #f7f7f7;
+}
+
+.ur__calendar-label {
+    font-size: 14px;
+    font-weight: 700;
+    color: #333;
+    white-space: nowrap;
+    align-self: flex-start;
+    pointer-events: none;
+}
+
+.ur__calendar-input {
+    width: 100%;
+    min-height: 28px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    font-size: 16px;
+    font-weight: 700;
+    color: #4a7c42;
+    text-align: left;
+    cursor: pointer;
+    outline: none;
+    font-family: inherit;
+}
+
+.ur__calendar-input::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    padding: 4px;
+    margin-left: auto;
+}
+
+.ur__calendar-separator {
+    font-size: 18px;
+    font-weight: 700;
+    color: #ccc;
+    padding: 0 4px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+}
+
+/* ── 03 인원 선택 ─────────────────────────── */
+.ur__people {
+    display: flex;
+    gap: 10px;
+}
+
+.ur__people-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 18px 18px;
+    border: 1px solid #e2e2e2;
+    border-radius: 14px;
+    background-color: #fff;
+}
+
+.ur__people-label {
+    font-size: 15px;
+    font-weight: 700;
+    color: #333;
+}
+
+.ur__people-control {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.ur__qty-button {
+    width: 36px;
+    height: 36px;
+    border: 1px solid #e2e2e2;
+    border-radius: 50%;
+    background: #fff;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    color: #333;
+    line-height: 2;
+    font-family: inherit;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s ease;
+}
+
+.ur__qty-button:hover {
+    color: #fff;
+    background-color: #4a7c42;
+    border-color: #4a7c42;
+}
+
+.ur__qty {
+    min-width: 28px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #333;
+    text-align: center;
+}
+
+/* ── 예약 문의 ────────────────────────────── */
+.ur__contact {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.ur__contact-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.ur__contact-time {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 4px;
+}
+
+.ur__contact-desc {
+    font-size: 14px;
+    color: #666;
+}
+
+.ur__contact-phone {
+    font-size: 32px;
+    font-weight: 800;
+    color: #4a7c42;
+    text-align: center;
+}
+
+.ur__submit {
+    height: 44px;
+    padding: 0 28px;
+    border: 1px solid #4a7c42;
+    border-radius: 999px;
+    background-color: #fff;
+    color: #4a7c42;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    white-space: nowrap;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.ur__submit:hover {
+    background-color: #f7f7f7;
+}
+
+/* ── 모바일 ───────────────────────────────── */
+@media (max-width: 1024px) {
+
+    .ur__section + .ur__section,
+    .ur__section + .ur__contact,
+    .ur__contact + .ur__contact {
+        padding-top: 20px;
+    }
+
+    .ur__top {
+        flex-direction: column;
+    }
+
+    .ur__facility-wrap {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .ur__facility {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+    }
+
+    .ur__facility-item {
+        padding: 24px 6px;
+    }
+
+    .ur__park-list {
+        max-height: 120px;
+    }
+
+    .ur__calendar {
+        flex-direction: column;
+    }
+
+    .ur__calendar-group {
+        width: 100%;
+    }
+
+    .ur__calendar-separator {
+        display: none;
+    }
+
+    .ur__people {
+        justify-content: center;
+    }
+
+    .ur__submit {
+        width: 100%;
+    }
+
+    .ur__contact {
+        flex-direction: row;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .ur__contact-info {
+        align-items: flex-start;
+        text-align: left;
+    }
+
+    .ur__contact-time {
+        font-size: 11px;
+        margin-bottom: 2px;
+    }
+
+    .ur__contact-desc {
+        font-size: 11px;
+    }
+
+    .ur__contact-phone {
+        font-size: 18px;
+    }
+
+    .ur__submit {
+        width: auto;
+        padding: 0 16px;
+        height: 36px;
+        font-size: 13px;
+        flex-shrink: 0;
+    }
+}

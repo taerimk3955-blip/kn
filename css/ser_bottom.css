@@ -1,0 +1,51 @@
+
+
+.civil_box{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:25px;
+}
+
+.civil_item{
+  background:#fff;
+  border-radius:30px;
+  padding:45px 40px;
+  border:1px solid #edf2ed;
+  box-shadow:0 10px 30px rgba(0,0,0,0.04);
+}
+
+.civil_item h3{
+  font-size:24px;
+  margin-bottom:18px;
+  color:#2e7d32;
+}
+
+.civil_item p{
+  color:#666;
+  line-height:1.7;
+}
+
+@media screen and (max-width:768px){
+
+  .civil_box{
+    grid-template-columns:1fr;
+    gap:18px;
+  }
+
+  .civil_item{
+    padding:30px 24px;
+    border-radius:18px;
+  }
+
+  .civil_item h3{
+    font-size:20px;
+    margin-bottom:12px;
+    line-height:1.4;
+  }
+
+  .civil_item p{
+    font-size:14px;
+    line-height:1.6;
+  }
+
+}

@@ -1,0 +1,66 @@
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v3.2.1/dist/web/static/pretendard.css");
+
+
+:root {
+    --bp-tablet: 1024px;
+    --color-white: #ffffff;          /* 흰색 배경, 카드, 버튼 등 기본 배경 */
+    --color-surface: #f7f7f7;        /* 서피스 배경, 카드/패널 구분 영역 */
+    --color-border: #e2e2e2;         /* 경계선, 박스 테두리 */
+    --color-text: #333;              /* 기본 본문 텍스트 */
+    --color-muted: #666;             /* 보조 텍스트, 설명 문구 */
+    --color-primary: #4a7c42;        /* 주요 액션/강조 색상 */
+    --color-primary-dark: #2f5e28;   /* 강조/호버 텍스트 */
+    --color-primary-soft: #e8f5e9;   /* 부드러운 강조 배경 */
+}
+
+/* reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+}
+
+ul,
+ol,
+li {
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+img {
+    max-width: 100%;
+    vertical-align: top;
+}
+
+/* global */
+body {
+    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif;
+    color: var(--color-text);
+    background: var(--color-white);
+}
+
+.component-load-error {
+    padding: 16px;
+    font-size: 14px;
+    color: var(--color-muted);
+    text-align: center;
+    border: 1px dashed var(--color-border);
+    border-radius: 20px;
+    background-color: var(--color-surface);
+}

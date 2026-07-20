@@ -1,0 +1,276 @@
+.recommended-courses {
+    box-sizing: border-box;
+    width: 610px;
+    border: 1px solid #e2e2e2;
+    border-radius: 20px;
+    background-color: #ffffff;
+    padding: 30px;
+}
+
+.recommended-courses__header {
+    box-sizing: border-box;
+    width: calc(100% + 60px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin: 0 -30px 30px;
+    padding: 0 30px 30px;
+    border-bottom: 1px solid #e2e2e2;
+}
+
+.recommended-courses__title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #333;
+    margin: 0;
+    text-align: left;
+}
+
+.recommended-courses__more {
+    color: #4a7c42;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.recommended-courses__more:hover {
+    color: #2f5e28;
+}
+
+.recommended-courses__content {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+/* ── Carousel Wrapper ── */
+.carousel-wrapper {
+    overflow: hidden;
+    width: auto;
+    margin: 0 38px; /* 화살표(28px) + 카드 간격(10px) = 38px */
+    border-radius: 12px;
+}
+
+/* ── Course List (horizontal track of slides) ── */
+.course-list {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 20px;
+}
+
+/* ── Each slide: 3 cards stacked vertically ── */
+.carousel-slide {
+    flex: 0 0 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+}
+
+/* ── Course Card ── */
+.course-card {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid #e2e2e2;
+    border-radius: 16px;
+    background-color: #ffffff;
+    color: #333;
+    text-decoration: none;
+}
+
+.course-card:hover {
+    background-color: #f7f7f7;
+}
+
+.course-card__body {
+    flex: 1;
+    min-width: 0;
+}
+
+.course-card__body strong {
+    display: block;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.course-card__body span {
+    display: block;
+    font-size: 14px;
+    color: #777;
+}
+
+.course-card__route {
+    flex-shrink: 0;
+    background: #ffffff;
+    border: 1px solid #e2e2e2;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #2f5e28;
+    white-space: nowrap;
+    letter-spacing: 0.3px;
+}
+
+.course-card__level {
+    flex-shrink: 0;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 6px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+.course-card__level--low {
+    background: #e8f6e9;
+    color: #2f5e28;
+}
+
+.course-card__level--mid {
+    background: #fff9e6;
+    color: #b8860b;
+}
+
+.course-card__level--high {
+    background: #ffe8e8;
+    color: #c0392b;
+}
+
+/* ── Arrow Buttons ── */
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    width: 20px;
+    height: 48px;
+    border: none;
+    background: transparent;
+    color: #4a7c42;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    padding: 0;
+    transition: opacity 0.2s;
+}
+
+.carousel-btn:hover {
+    color: #4a7c42;
+}
+
+.carousel-btn:active {
+    color: #e2e2e2;
+}
+
+.carousel-btn:disabled {
+    color: #ffffff;
+    cursor: default;
+}
+
+.carousel-btn:disabled:hover {
+    color: #ffffff;
+    cursor: default;
+}
+
+.carousel-btn img,
+.carousel-btn svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    pointer-events: none;
+}
+
+.carousel-btn__icon {
+    width: 32px;
+    height: 32px;
+}
+
+.carousel-btn--prev {
+    left: 0;
+}
+
+.carousel-btn--next {
+    right: 0;
+}
+
+/* ── Dot Indicator (Mobile) ── */
+.carousel-dots {
+    display: none; /* PC 기본 숨김 */
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 24px;
+}
+
+.carousel-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #e2e2e2;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.carousel-dot.active {
+    background-color: #4a7c42;
+    width: 24px;          /* 가로로 넓어지는 모던 트랙 스타일 */
+    border-radius: 4px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+    .recommended-courses {
+        width: 100%;
+    }
+
+    .recommended-courses__header {
+        width: calc(100% + 60px);
+        margin: 0 -30px 30px;
+        padding: 0 30px 30px;
+    }
+
+    .course-card {
+        flex-direction: row;
+        align-items: center;
+        text-align: left;
+        padding: 12px 14px;
+        height: 76px;
+    }
+
+    .course-card__level {
+        margin-top: 0;
+    }
+
+    .recommended-courses__title {
+        font-size: 20px;
+    }
+
+    /* 모바일에서는 화살표를 숨기고 마진을 제거하여 드래그 공간 극대화 */
+    .carousel-wrapper {
+        margin: 0;
+    }
+
+    .carousel-btn {
+        display: none !important;
+    }
+
+    /* 모바일에서 Dot 인디케이터 노출 */
+    .carousel-dots {
+        display: flex;
+    }
+}
+
+@media (max-width: 480px) {
+    /* 모바일 전용 추가 조절 */
+    .carousel-dots {
+        margin-top: 18px;
+    }
+}

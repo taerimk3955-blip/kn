@@ -1,0 +1,52 @@
+
+
+
+.resource_define .define_grid{
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr;
+  grid-auto-rows:200px;
+  gap:25px;
+}
+
+.define_card{
+  background:#fff;
+  border-radius:20px;
+  padding:35px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.05);
+  transition:0.3s;
+  border: solid 1px #e2e2e2;
+}
+
+.define_card:hover{
+  transform:translateY(-6px);
+}
+
+.define_card:nth-child(1){
+  grid-row:span 2;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+
+@media screen and (max-width:768px){
+
+  .resource_define .define_grid{
+    grid-template-columns:1fr;
+    grid-auto-rows:auto;
+    gap:18px;
+  }
+
+  .define_card{
+    padding:25px 22px;
+    border-radius:16px;
+  }
+
+  .define_card:hover{
+    transform:none;
+  }
+
+  .define_card:nth-child(1){
+    grid-row:auto;
+  }
+
+}

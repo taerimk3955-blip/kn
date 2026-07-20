@@ -1,0 +1,80 @@
+#quick-menu-placeholder {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.quick-menu {
+    width: 560px;
+    border: 1px solid #e2e2e2;
+    border-radius: 20px;
+    background-color: #ffffff;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.quick-menu__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    flex: 1;
+}
+
+.quick-card {
+    background-color: #ffffff;
+    border: 1px solid #e2e2e2;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: #4a7c42;
+    font-weight: 600;
+    font-size: 16px;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    flex: 1;
+}
+
+.quick-card__icon {
+    width: 60px;
+    height: 60px;
+}
+
+.quick-card__label {
+    text-align: center;
+    line-height: 1.2;
+}
+
+.quick-card:hover {
+    background-color: #f7f7f7;
+}
+
+/* ==========================================
+   반응형 통합 (1024px 기준)
+========================================== */
+@media (max-width: 1024px) {
+    .quick-menu {
+        width: 100%;
+        flex: none;
+    }
+
+    .quick-menu__grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        flex: none;
+    }
+
+    .quick-card {
+        height: 140px;
+        flex: none;
+    }
+
+    .quick-card__icon {
+        width: 50px;
+        height: 50px;
+    }
+}
